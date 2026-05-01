@@ -603,10 +603,10 @@ SBN_Status_t SBN_ProcessAllSubscriptions(CFE_SB_AllSubscriptionsTlm_t *Ptr)
     SBN_Status_t SBN_Status = SBN_SUCCESS;
     int          i          = 0;
 
-    if (Ptr->Payload.Entries > CFE_MISSION_SB_SUB_ENTRIES_PER_PKT)
+    if (Ptr->Payload.Entries > CFE_SB_SUB_ENTRIES_PER_PKT)
     {
         EVSSendErr(SBN_SUB_EID, "entries value %d in SB PrevSubMsg exceeds max %d, aborting", (int)Ptr->Payload.Entries,
-                   CFE_MISSION_SB_SUB_ENTRIES_PER_PKT);
+                   CFE_SB_SUB_ENTRIES_PER_PKT);
         return SBN_ERROR;
     } /* end if */
 
